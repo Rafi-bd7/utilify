@@ -1,7 +1,31 @@
-# Utilify — Full-Stack Connected E-Commerce Platform
+<div align="center">
+  <img src="assets/img/utilify-logo.png" width="170" alt="Utilify Logo"/>
+  <h1>Utilify — Full-Stack Connected E-Commerce Platform</h1>
+  <p>A complete, production-style e-commerce web application built with <b>HTML5, CSS3, Vanilla JavaScript, PHP 8 (PDO), and XAMPP MySQL</b>, inspired by <code>utilitymart.shop</code>.<br/>
+  Designed around a <b>3-role connected architecture</b> (<b>Customer</b>, <b>Admin</b>, and <b>Delivery Man</b>) with live order tracking, 4-digit OTP delivery verification, dynamic Hero Posters &amp; Campaign Offers, per-variant pricing, Official Company Rider Licenses (with photo &amp; PDF export), and PDF Order Receipts.</p>
 
-A complete, production-style e-commerce web application built with **HTML5, CSS3, Vanilla JavaScript, PHP 8 (PDO), and XAMPP MySQL**, inspired by `utilitymart.shop`.  
-Designed around a **3-role connected architecture** (**Customer**, **Admin**, and **Delivery Man**) with live order tracking, 4-digit OTP delivery verification, dynamic Hero Posters & Campaign Offers, per-variant pricing, Official Company Rider Licenses (with photo & PDF export), and PDF Order Receipts.
+  <p>
+    <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5"/>
+    <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3"/>
+    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>
+    <img src="https://img.shields.io/badge/PHP_8-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8"/>
+    <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"/>
+    <img src="https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white" alt="XAMPP"/>
+  </p>
+
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <img src="assets/img/hero-car-wash.jpg" width="100%" alt="Utilify Car & Bike Wash Kit Showcase"/>
+        <br/><sub><b>Dynamic Storefront Hero Banner</b></sub>
+      </td>
+      <td align="center" width="50%">
+        <img src="assets/img/promo-home-care.jpg" width="100%" alt="Utilify Own Brand Home Care Showcase"/>
+        <br/><sub><b>Own Brand Campaign Showcase</b></sub>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ---
 
@@ -104,3 +128,9 @@ utilitymart/                       (Synced between C:\xampp\htdocs\utilitymart\ 
 - **Hero Posters & Banners:** Admin can add **Smart Campaign Posters** (choose tag, headline, gradient, CTA, target category/product, and 3 showcase products) or upload **Custom Poster Images**, toggle visibility, and delete slides.
 - **Campaign Offer Card:** Admin selects active promo coupons and configures the percentage/fixed discount (`UTILITY10`, `ZEPTO15`, or custom codes) displayed live on the homepage Campaign Offer card.
 - **Per-Variant Product Pricing:** Admin uses the interactive **Variant Option Builder** to set distinct prices and MRPs for different sizes, weights, or quality tiers; Customers see live price updates as they switch variants.
+
+---
+
+## 6. Recommended GitHub Topics
+
+`ecommerce` • `php` • `mysql` • `javascript` • `html5` • `css3` • `xampp` • `otp-verification` • `pdf-generator` • `delivery-tracking`
