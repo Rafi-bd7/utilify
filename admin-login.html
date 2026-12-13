@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Operations Login — Utilify</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #1b3d5c 0%, #091826 60%, #050d15 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .admin-gate-card {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 26px 55px rgba(0, 0, 0, 0.45);
+      border-top: 5px solid #c85012;
+    }
+    .admin-pill {
+      display: inline-block;
+      background: #0d2235;
+      color: #f5b400;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-gate-card">
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="assets/img/utilify-logo.png" alt="Utilify Logo" style="height:76px; width:auto; margin:0 auto 10px;" />
+      <div class="admin-pill">Restricted Operations Access</div>
+      <h1 style="margin:4px 0 4px; font-size:21px; color:#0d2235;">Admin Portal Sign In</h1>
+      <p style="margin:0; font-size:12.5px; color:#64748b;">Authorized Utilify Operations Administrators only.</p>
+    </div>
+
+    <form id="admin-login-form">
+      <div class="form-group">
+        <label>Admin Email</label>
+        <input type="email" id="adm-email" class="form-control" placeholder="Enter admin email" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label>Admin Password</label>
+        <input type="password" id="adm-pass" class="form-control" placeholder="Enter admin password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%; padding:12px; font-size:14.5px; background:#0d2235;">
+        Sign In to Admin Console
+      </button>
+    </form>
+
+    <div style="margin-top:18px; padding-top:14px; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; font-size:12.5px;">
+      <a href="login.html" style="color:#c85012; font-weight:700;">Customer / Rider Login &rarr;</a>
+      <a href="index.html" style="color:#475569; font-weight:600;">Storefront</a>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script>
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await UM.api('api/auth.php?action=login', {
+          method: 'POST',
+          body: {
+            email: document.getElementById('adm-email').value.trim(),
+            password: document.getElementById('adm-pass').value,
+            portal: 'admin',
+          },
+        });
+        UM.toast(res.message, 'success');
+        window.location.href = 'admin-dashboard.html';
+      } catch (err) {
+        UM.toast(err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Portal — Utilify</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/portals.css" />
+</head>
+<body>
+  <div class="portal-shell">
+    <aside class="portal-sidebar">
+      <div class="portal-brand">
+        <a href="index.html" class="portal-brand-lockup">
+          <span class="portal-brand-icon"><img src="assets/img/utilify-icon.png" alt="Utilify Logo" /></span>
+          <span class="portal-brand-title">Utilify</span>
+        </a>
+        <div class="portal-role-tag">Customer Portal</div>
+      </div>
+
+      <nav class="portal-nav">
+        <button class="portal-nav-btn active" data-view="orders" type="button">
+          <span>My Orders &amp; Live Tracker</span>
+          <span class="nav-count-pill" id="nav-order-count">0</span>
+        </button>
+        <button class="portal-nav-btn" data-view="wishlist" type="button">
+          <span>Saved Wishlist</span>
+          <span class="nav-count-pill" id="nav-wish-count">0</span>
+        </button>
+        <button class="portal-nav-btn" data-view="profile" type="button">
+          <span>Profile &amp; Address</span>
+        </button>
+        <button class="portal-nav-btn" data-view="support" type="button">
+          <span>WhatsApp &amp; Call Support</span>
+        </button>
+      </nav>
+
+      <div class="portal-sidebar-foot">
+        <a href="index.html" class="btn-primary" style="text-align:center;">&larr; Continue Shopping</a>
+        <a href="https://wa.me/8801940538340" target="_blank" style="color:#25d366; font-weight:700; text-align:center;">WhatsApp: 01940538340</a>
+        <button type="button" id="btn-logout" style="background:rgba(255,255,255,0.08); border:0; color:#f87171; padding:8px; border-radius:7px; cursor:pointer; font-weight:700;">Log Out</button>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div>
+          <h1 class="portal-topbar-title" id="cust-welcome">My Orders &amp; Live Tracking</h1>
+          <div style="font-size:12px; color:#64748b;" id="cust-subtitle">Connected live with Admin Dispatch &amp; Assigned Delivery Riders</div>
+        </div>
+        <div class="portal-topbar-right">
+          <span id="cust-topbar-avatar"></span>
+          <div class="notif-wrap">
+            <button class="notif-btn" id="btn-notif" type="button" title="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notif-badge">0</span>
+            </button>
+            <div class="notif-panel" id="notif-panel"></div>
+          </div>
+          <a href="index.html" class="btn-navy" style="padding:8px 14px; font-size:12.5px;">Shop Storefront</a>
+        </div>
+      </header>
+
+      <main class="portal-content" id="customer-content">
+        <div class="panel-card"><div class="panel-body">Loading your customer portal...</div></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Order Detail + 3-Way Chat Modal -->
+  <div class="modal-backdrop" id="um-modal-backdrop">
+    <div class="modal-card" id="um-modal-card">
+      <div class="modal-head">
+        <h3 id="um-modal-title">Order Tracker</h3>
+        <button class="modal-close-dark" type="button" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="um-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/customer.js"></script>
+</body>
+</html>

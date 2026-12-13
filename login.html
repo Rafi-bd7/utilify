@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer &amp; Delivery Rider Login / Registration — Utilify</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    body { background: linear-gradient(135deg, #091826 0%, #0d2235 55%, #163a5a 100%); min-height: 100vh; display: flex; flex-direction: column; }
+    .login-wrap { flex: 1; display: grid; grid-template-columns: 1fr 1.05fr; max-width: 1120px; width: 100%; margin: 28px auto; gap: 28px; padding: 0 18px; align-items: center; }
+    .login-hero { color: #fff; }
+    .login-hero h1 { font-size: 35px; line-height: 1.15; margin: 14px 0 12px; }
+    .feature-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 11px; padding: 14px 16px; margin-bottom: 12px; }
+    .feature-box h4 { margin: 0 0 4px; color: #f5b400; font-size: 14.5px; }
+    .feature-box p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+    .auth-card { background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 24px 50px rgba(0,0,0,0.3); }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f1f5f9; padding: 5px; border-radius: 10px; margin-bottom: 18px; }
+    .auth-tab { border: 0; padding: 10px; border-radius: 7px; font-weight: 700; cursor: pointer; background: transparent; color: #475569; }
+    .auth-tab.active { background: #fff; color: #0d2235; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .avatar-picker { display: flex; align-items: center; gap: 14px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+    .avatar-picker img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid #0d9488; background: #fff; }
+    @media (max-width: 860px) { .login-wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header style="padding:16px 24px; display:flex; justify-content:space-between; align-items:center; max-width:1120px; width:100%; margin:0 auto;">
+    <a href="index.html" class="brand-logo">
+      <span class="brand-icon-box"><img src="assets/img/utilify-icon.png" alt="Utilify Logo" /></span>
+      <span class="brand-logo-text" style="color:#fff;">Utilify</span>
+    </a>
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <a href="verify-rider.html" style="color:#f5b400; font-weight:700; font-size:13px;">Verify Rider License</a>
+      <a href="https://wa.me/8801940538340" target="_blank" style="color:#25d366; font-weight:700; font-size:13px;">WhatsApp: 01940538340</a>
+      <a href="index.html" class="btn-primary" style="padding:8px 14px; font-size:12.5px;">&larr; Storefront</a>
+    </div>
+  </header>
+
+  <main class="login-wrap">
+    <section class="login-hero">
+      <span style="background:rgba(200,80,18,0.28); border:1px solid #fb923c; color:#fdba74; font-size:11.5px; font-weight:700; padding:4px 11px; border-radius:99px;">CONNECTED CUSTOMER &amp; RIDER PLATFORM</span>
+      <h1>Register &amp; Sign In to Utilify</h1>
+      <p style="color:#cbd5e1; font-size:14.5px; margin-bottom:20px;">Create your own verified Customer or Delivery Rider account with a profile photo, track orders live with 4-digit OTP, and download official PDF receipts &amp; company licenses.</p>
+
+      <div class="feature-box">
+        <h4>For Customers</h4>
+        <p>Shop 51+ hardware &amp; cleaning items, download PDF receipts with the Utilify logo, verify your delivery rider's Company License, and chat live.</p>
+      </div>
+
+      <div class="feature-box">
+        <h4>For Delivery Riders</h4>
+        <p>Register with your profile photo, vehicle &amp; NID/Driving License to receive an Official Utilify Company Delivery License Card &amp; PDF ID.</p>
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:13px;">
+        <a href="verify-rider.html" style="color:#38bdf8; font-weight:700; text-decoration:underline;">Check a Rider's Company License &rarr;</a>
+        <span style="color:#64748b;">|</span>
+        <a href="admin-login.html" style="color:#94a3b8; text-decoration:underline;">Operations Admin Login</a>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div style="text-align:center; margin-bottom:14px;">
+        <img src="assets/img/utilify-logo.png" alt="Utilify" style="height:68px; width:auto; margin:0 auto;" />
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-signin" type="button" onclick="switchAuthTab('signin')">Sign In</button>
+        <button class="auth-tab" id="tab-signup" type="button" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <form id="signin-form">
+        <div class="form-group">
+          <label>Email or Phone Number</label>
+          <input type="text" id="si-email" class="form-control" placeholder="Enter your registered email or phone" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="si-pass" class="form-control" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; padding:12px; font-size:14.5px;">Sign In</button>
+      </form>
+
+      <form id="signup-form" style="display:none;">
+        <div class="form-group">
+          <label>Account Type</label>
+          <select id="su-role" class="form-control" onchange="toggleRiderFields(this.value)">
+            <option value="customer">Customer (Shop, Track Orders &amp; PDF Receipts)</option>
+            <option value="delivery">Delivery Man (Get Official Company License &amp; Deliver)</option>
+          </select>
+        </div>
+
+        <div class="avatar-picker">
+          <img id="su-avatar-preview" src="assets/img/avatars/customer-1.jpg" alt="Profile Preview" />
+          <div style="flex:1;">
+            <label style="display:block; font-size:12px; font-weight:700; color:#0d2235; margin-bottom:4px;">Profile Photo (Shown on Profile &amp; Rider License)</label>
+            <input type="file" id="su-avatar" accept="image/*" style="font-size:12px; width:100%;" />
+          </div>
+        </div>
+
+        <div class="form-group"><label>Full Name</label><input type="text" id="su-name" class="form-control" placeholder="Your full name" required /></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group"><label>Email</label><input type="email" id="su-email" class="form-control" placeholder="you@example.com" required /></div>
+          <div class="form-group"><label>Phone (+880)</label><input type="text" id="su-phone" class="form-control" placeholder="+880 1XXX-XXXXXX" required /></div>
+        </div>
+
+        <div id="su-rider-fields" style="display:none; background:#f0fdfa; border:1px solid #99f6e4; border-radius:9px; padding:12px; margin-bottom:14px;">
+          <div style="font-size:11.5px; font-weight:800; color:#0f766e; margin-bottom:8px;">COMPANY RIDER LICENSE INFORMATION</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group" style="margin-bottom:0;"><label>Vehicle Type</label><input type="text" id="su-veh" class="form-control" placeholder="Motorbike / Van" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>NID / Driving License #</label><input type="text" id="su-nid" class="form-control" placeholder="NID or DL number" /></div>
+          </div>
+        </div>
+
+        <div class="form-group"><label>Address / Base Hub</label><input type="text" id="su-addr" class="form-control" placeholder="House, Road, Area, Dhaka" /></div>
+        <div class="form-group"><label>Password (min 6 chars)</label><input type="password" id="su-pass" class="form-control" minlength="6" required /></div>
+        <button type="submit" class="btn-primary" style="width:100%; padding:12px; font-size:14.5px;">Register &amp; Continue</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script>
+    let processedAvatarFile = null;
+
+    function switchAuthTab(tab) {
+      document.getElementById('tab-signin').classList.toggle('active', tab === 'signin');
+      document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+      document.getElementById('signin-form').style.display = tab === 'signin' ? 'block' : 'none';
+      document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+    }
+
+    function toggleRiderFields(role) {
+      const isRider = role === 'delivery';
+      document.getElementById('su-rider-fields').style.display = isRider ? 'block' : 'none';
+      document.getElementById('su-veh').required = isRider;
+      document.getElementById('su-nid').required = isRider;
+      if (!processedAvatarFile) {
+        document.getElementById('su-avatar-preview').src = isRider ? 'assets/img/avatars/rider-1.jpg' : 'assets/img/avatars/customer-1.jpg';
+      }
+    }
+
+    document.getElementById('su-avatar').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        processedAvatarFile = await UM.prepareAvatarFile(file, 400);
+        document.getElementById('su-avatar-preview').src = URL.createObjectURL(processedAvatarFile);
+      } catch (err) {
+        UM.toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('signin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await UM.api('api/auth.php?action=login', {
+          method: 'POST',
+          body: {
+            email: document.getElementById('si-email').value.trim(),
+            password: document.getElementById('si-pass').value,
+            portal: 'user',
+            guest_cart: UM.getGuestCart(),
+          },
+        });
+        localStorage.removeItem('um_guest_cart');
+        UM.toast(res.message, 'success');
+        window.location.href = res.redirect;
+      } catch (err) {
+        UM.toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const fd = new FormData();
+        fd.append('role', document.getElementById('su-role').value);
+        fd.append('full_name', document.getElementById('su-name').value.trim());
+        fd.append('email', document.getElementById('su-email').value.trim());
+        fd.append('phone', document.getElementById('su-phone').value.trim());
+        fd.append('vehicle_type', document.getElementById('su-veh').value.trim());
+        fd.append('nid_or_dl_number', document.getElementById('su-nid').value.trim());
+        fd.append('address', document.getElementById('su-addr').value.trim());
+        fd.append('password', document.getElementById('su-pass').value);
+        if (processedAvatarFile) {
+          fd.append('avatar', processedAvatarFile);
+        }
+        const res = await UM.api('api/auth.php?action=register', {
+          method: 'POST',
+          body: fd,
+        });
+        UM.toast(res.message, 'success');
+        window.location.href = res.redirect;
+      } catch (err) {
+        UM.toast(err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

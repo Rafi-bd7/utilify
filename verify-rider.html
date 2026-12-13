@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Delivery Rider License — Utilify</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/portals.css" />
+</head>
+<body style="background:#f1f5f9;">
+  <header class="main-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px;">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon-box"><img src="assets/img/utilify-icon.png" alt="Utilify Logo" /></span>
+        <span class="brand-logo-text">Utilify</span>
+      </a>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <a href="https://wa.me/8801940538340" target="_blank" style="color:#25d366; font-weight:700; font-size:13px;">Support: 01940538340</a>
+        <a href="index.html" class="btn-primary" style="padding:8px 14px; font-size:12.5px;">&larr; Back to Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:36px 18px; max-width:960px;">
+    <div class="panel-card" style="padding:26px; text-align:center; margin-bottom:24px;">
+      <img src="assets/img/utilify-logo.png" alt="Utilify" style="height:64px; width:auto; margin:0 auto 8px;" />
+      <h1 style="margin:0 0 6px; font-size:24px; color:#0d2235;">Verify Utilify Company Delivery Man</h1>
+      <p style="margin:0 0 18px; color:#64748b; font-size:14px;">Enter the Delivery Rider's <strong>Company License ID</strong> (e.g. <code>UTL-RDR-2026-0004</code>) or <strong>Phone Number</strong> to confirm they officially work for Utilify.</p>
+
+      <form id="verify-form" style="display:flex; gap:10px; max-width:540px; margin:0 auto; flex-wrap:wrap;">
+        <input type="text" id="vr-query" class="form-control" style="flex:1; min-width:220px;" placeholder="Enter License ID or Rider Phone..." required />
+        <button type="submit" class="btn-primary" style="padding:10px 22px;">Verify Rider License</button>
+      </form>
+    </div>
+
+    <div id="verify-result" style="margin-bottom:28px;"></div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <h3>Official Verified Utilify Delivery Fleet</h3>
+        <span style="font-size:12px; color:#0d9488; font-weight:700;">Active &amp; Admin-Verified Riders</span>
+      </div>
+      <div class="panel-body" id="verified-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:14px;"></div>
+    </div>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('badge') || params.get('q') || '';
+      if (q) {
+        document.getElementById('vr-query').value = q;
+        await lookupRider(q);
+      }
+      await loadDirectory();
+    });
+
+    document.getElementById('verify-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await lookupRider(document.getElementById('vr-query').value.trim());
+    });
+
+    async function lookupRider(q) {
+      const box = document.getElementById('verify-result');
+      try {
+        const res = await UM.api('api/support.php?action=verify_rider&q=' + encodeURIComponent(q));
+        const r = res.rider;
+        const okBanner = res.verified
+          ? `<div style="background:#dcfce7; border:1.5px solid #16a34a; color:#166534; padding:12px 16px; border-radius:10px; margin-bottom:14px; font-weight:700; text-align:center;">&#10003; AUTHENTICATED: ${UM.esc(r.full_name)} is an Official Verified Utilify Company Delivery Rider (${r.completed_deliveries} deliveries completed).</div>`
+          : `<div style="background:#fef3c7; border:1.5px solid #d97706; color:#92400e; padding:12px 16px; border-radius:10px; margin-bottom:14px; font-weight:700; text-align:center;">&#9888; NOTICE: Rider found, but license status is currently "${UM.esc(r.license_status.toUpperCase())}". Call 01940538340 to confirm.</div>`;
+        box.innerHTML = okBanner + UM.renderRiderLicenseCard(r);
+      } catch (err) {
+        box.innerHTML = `<div style="background:#fee2e2; border:1.5px solid #dc2626; color:#991b1b; padding:16px; border-radius:10px; text-align:center; font-weight:700;">${UM.esc(err.message)}<div style="font-size:12.5px; font-weight:500; margin-top:4px;">Do not hand over cash or OTP. Report immediately to Utilify Support: 01940538340.</div></div>`;
+      }
+    }
+
+    async function loadDirectory() {
+      const res = await UM.api('api/support.php?action=verify_rider');
+      const list = document.getElementById('verified-list');
+      list.innerHTML = (res.riders || [])
+        .map(
+          (r) => `
+          <div style="border:1px solid #e2e8f0; border-radius:10px; padding:14px; display:flex; align-items:center; gap:12px; background:#fff; cursor:pointer;" onclick="document.getElementById('vr-query').value='${UM.esc(r.rider_badge_id)}'; lookupRider('${UM.esc(r.rider_badge_id)}'); window.scrollTo({top:0, behavior:'smooth'});">
+            ${UM.avatarImg(r, 54)}
+            <div style="min-width:0;">
+              <div style="font-weight:800; color:#0d2235; font-size:14px;">${UM.esc(r.full_name)}</div>
+              <div style="font-size:12px; color:#0d9488; font-weight:700;">${UM.esc(r.rider_badge_id)}</div>
+              <div style="font-size:11.5px; color:#64748b;">${UM.esc(r.vehicle_type)}</div>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+  </script>
+</body>
+</html>
